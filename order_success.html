@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Success! Your order is on its way | FlaskShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #22c55e; --dark: #0f172a; --light: #f8fafc; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--light); display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; }
+        
+        .success-container {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .confetti-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 { font-size: 2.2rem; font-weight: 800; color: var(--dark); margin: 0 0 15px 0; }
+        p { color: #64748b; font-size: 1.1rem; line-height: 1.6; margin-bottom: 30px; }
+        
+        .order-pill {
+            background: #f1f5f9;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #475569;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .details-box {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: left;
+            margin-bottom: 35px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .details-box h4 { margin: 0 0 10px 0; color: var(--dark); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .details-box p { font-size: 0.95rem; margin: 0; color: #475569; }
+
+        .btn-group { display: flex; gap: 15px; justify-content: center; }
+        
+        .btn {
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+        
+        .btn-primary { background: var(--dark); color: white; }
+        .btn-primary:hover { background: #2563eb; transform: translateY(-2px); }
+        
+        .btn-secondary { background: white; color: #64748b; border: 1px solid #e2e8f0; }
+        .btn-secondary:hover { background: #f1f5f9; }
+    </style>
+</head>
+<body>
+
+    <div class="success-container">
+        <span class="confetti-icon">🎉</span>
+        <h1>It's Official!</h1>
+        <p>Thank you for your order, <strong>{{ order.full_name }}</strong>. We’ve received your details and our team is already working on getting your items packed.</p>
+        
+        <div class="order-pill">Order Reference: #{{ order.id }}</div>
+
+        <div class="details-box">
+            <h4>Shipping Destination</h4>
+            <p>{{ order.street_address }}</p>
+            <p>{{ order.city }}, {{ order.zip_code }}</p>
+            <p style="margin-top: 10px; font-weight: 600;">Estimated Delivery: 3-5 Business Days</p>
+        </div>
+
+        <p style="font-size: 0.9rem;">A detailed receipt has been sent to <strong>{{ current_user.email }}</strong>.</p>
+
+        <div class="btn-group">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Continue Shopping</a>
+            <a href="{{ url_for('my_orders') }}" class="btn btn-secondary">View Order</a>
+        </div>
+    </div>
+
+</body>
+</html>

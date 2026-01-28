@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | FlaskShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2563eb; --dark: #1e293b; --secondary: #64748b; --light: #f8fafc; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        /* Mini Nav Bar */
+        .auth-nav { padding: 20px 5%; display: flex; justify-content: flex-start; }
+        .back-link { text-decoration: none; color: var(--secondary); font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .back-link:hover { color: var(--primary); }
+
+        .auth-container { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding-bottom: 50px; }
+        .auth-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 100%; max-width: 400px; }
+        
+        .alert { padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 0.85rem; text-align: center; background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+        .form-group { margin-bottom: 20px; position: relative; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        
+        .password-wrapper { position: relative; }
+        input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; box-sizing: border-box; font-family: inherit; }
+        
+        .toggle-password { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--secondary); cursor: pointer; font-size: 0.7rem; font-weight: 700; }
+
+        .btn-auth { background: var(--primary); color: white; border: none; padding: 14px; border-radius: 10px; width: 100%; font-weight: 600; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        .btn-auth:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-nav">
+        <a href="{{ url_for('index') }}" class="back-link">← Back to Shop</a>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2 style="margin-top: 0; margin-bottom: 10px;">Login</h2>
+            <p style="color: var(--secondary); font-size: 0.9rem; margin-bottom: 25px;">Welcome back! Please enter your details.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="form-group">
+                    {{ form.email.label }}
+                    {{ form.email(placeholder="email@example.com") }}
+                </div>
+                <div class="form-group">
+                    {{ form.password.label }}
+                    <div class="password-wrapper">
+                        {{ form.password(id="password-field", placeholder="Enter password") }}
+                        <button type="button" class="toggle-password" onclick="togglePassword()">SHOW</button>
+                    </div>
+                </div>
+                {{ form.submit(class="btn-auth") }}
+            </form>
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="{{ url_for('reset_request') }}" style="text-decoration: none; color: #2563eb; font-size: 0.85rem;">Forgot Password?</a>
+            </div>
+            <p style="text-align: center; font-size: 0.85rem; margin-top: 20px; color: var(--secondary);">
+                Don't have an account? <a href="{{ url_for('register') }}" style="color: var(--primary); text-decoration: none; font-weight: 600;">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordField = document.getElementById("password-field");
+            const toggleBtn = document.querySelector(".toggle-password");
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                toggleBtn.textContent = "HIDE";
+            } else {
+                passwordField.type = "password";
+                toggleBtn.textContent = "SHOW";
+            }
+        }
+    </script>
+</body>
+</html>

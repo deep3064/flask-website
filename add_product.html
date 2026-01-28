@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #0f172a;
+            --secondary: #64748b;
+            --light: #f8fafc;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            width: 100%;
+            max-width: 550px;
+            padding: 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .form-card h2 {
+            margin: 0 0 10px 0;
+            color: var(--dark);
+            font-size: 1.8rem;
+        }
+
+        .form-card p {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .error-text {
+            color: var(--danger);
+            font-size: 0.75rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .file-input-wrapper {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px dashed var(--border);
+        }
+
+        .btn-submit {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            width: 100%;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: var(--secondary);
+            font-size: 0.85rem;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <div class="form-card">
+            <h2>Inventory Management</h2>
+            <p>Fill in the details below to list a new item in the store.</p>
+            <h2>{{ legend }}</h2>
+            <form method="POST" enctype="multipart/form-data">
+                {{ form.hidden_tag() }}
+
+                <div class="form-group">
+                    {{ form.name.label }}
+                    {{ form.name(class="form-control", placeholder="e.g. Minimalist Watch") }}
+                    {% for error in form.name.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        {{ form.price.label }}
+                        {{ form.price(class="form-control", placeholder="0.00") }}
+                        {% for error in form.price.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        {{ form.stock.label }}
+                        {{ form.stock(class="form-control", placeholder="Quantity") }}
+                        {% for error in form.stock.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    {{ form.category.label }}
+                    {{ form.category(class="form-control") }}
+                    {% for error in form.category.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.description.label }}
+                    {{ form.description(class="form-control", rows="3", placeholder="Describe the item...") }}
+                    {% for error in form.description.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.image.label }}
+                    <div class="file-input-wrapper">
+                        {{ form.image() }}
+                    </div>
+                    {% for error in form.image.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+                    <small style="color: #94a3b8; font-size: 0.7rem;">Allowed formats: JPG, PNG, JPEG</small>
+                </div>
+
+                {{ form.submit(class="btn-submit", value="Launch Product 🚀") }}
+            </form>
+
+            <a href="{{ url_for('index') }}" class="back-link">← Cancel and Back to Shop</a>
+        </div>
+    </div>
+
+</body>
+</html>

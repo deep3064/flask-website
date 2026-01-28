@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | FlaskShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--light);
+            color: var(--dark);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* --- Header / Navigation Section --- */
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .cart-title { margin: 0; font-size: 1.5rem; font-weight: 600; }
+
+        .nav-btn {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-shop { background: #f1f5f9; color: var(--secondary); }
+        .btn-shop:hover { background: #e2e8f0; color: var(--dark); }
+
+        .btn-orders { background: #eff6ff; color: var(--primary); border: 1px solid #dbeafe; }
+        .btn-orders:hover { background: #dbeafe; }
+
+        /* --- Cart Content --- */
+        .cart-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 2px solid var(--border);
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 20px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .item-info h4 { margin: 0; color: var(--dark); }
+        .item-info small { color: var(--secondary); }
+
+        .price-text { font-weight: 600; }
+
+        /* --- Checkout Section --- */
+        .cart-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 2px solid var(--border);
+        }
+
+        .total-box h2 { margin: 0; color: var(--secondary); font-weight: 400; font-size: 1.1rem; }
+        .total-box .price { font-size: 2rem; color: var(--dark); font-weight: 600; }
+
+        .btn-checkout {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-checkout:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(34, 197, 94, 0.2);
+        }
+
+        .btn-remove {
+            color: var(--danger);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-decoration: underline;
+        }
+
+        /* --- Empty Cart State --- */
+        .empty-state {
+            text-align: center;
+            padding: 60px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="cart-header">
+        <a href="{{ url_for('index') }}" class="nav-btn btn-shop">← Back to Shop</a>
+        <h1 class="cart-title">Shopping Cart</h1>
+        <a href="{{ url_for('my_orders') }}" class="nav-btn btn-orders">My Orders 📦</a>
+    </div>
+
+    <div class="cart-card">
+        {% if cart_items %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td class="item-info">
+                            <h4>{{ item.product.name }}</h4>
+                            <small>Category: {{ item.product.category }}</small>
+                        </td>
+                        <td class="price-text">${{ "%.2f"|format(item.product.price) }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td class="price-text">${{ "%.2f"|format(item.product.price * item.quantity) }}</td>
+                        <td>
+                            <form action="{{ url_for('remove_from_cart', item_id=item.id) }}" method="POST">
+                                <button type="submit" class="btn-remove">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="cart-footer">
+                <div class="total-box">
+                    <h2>Estimated Total</h2>
+                    <div class="price">${{ "%.2f"|format(cart_total) }}</div>
+                </div>
+                
+                <form action="{{ url_for('checkout_address') }}" method="GET">
+                    <button type="submit" class="btn-checkout">Proceed to Shipping</button>
+                </form>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div style="font-size: 60px; margin-bottom: 20px;">🛒</div>
+                <h2>Your cart is empty</h2>
+                <p style="color: var(--secondary); margin-bottom: 30px;">Looks like you haven't added anything yet.</p>
+                <a href="{{ url_for('index') }}" class="nav-btn" style="background: var(--primary); color: white; padding: 15px 30px;">Start Shopping</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

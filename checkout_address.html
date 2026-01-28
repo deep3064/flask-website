@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shipping Address | FlaskShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2563eb; --dark: #1e293b; --light: #f8fafc; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+        .address-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 100%; max-width: 500px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+        input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; box-sizing: border-box; }
+        .btn-confirm { background: #22c55e; color: white; border: none; padding: 15px; border-radius: 10px; width: 100%; font-weight: 600; cursor: pointer; font-size: 1rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="address-card">
+        <h2 style="margin-top: 0;">Shipping Details 🚚</h2>
+        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 25px;">Where should we send your items?</p>
+        
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                {{ form.full_name.label }}
+                {{ form.full_name(placeholder="e.g. John Doe") }}
+            </div>
+            <div class="form-group">
+                {{ form.street_address.label }}
+                {{ form.street_address(placeholder="123 Main St, Apt 4") }}
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <div class="form-group" style="flex: 2;">
+                    {{ form.city.label }}
+                    {{ form.city(placeholder="City") }}
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    {{ form.zip_code.label }}
+                    {{ form.zip_code(placeholder="Zip") }}
+                </div>
+            </div>
+            <div class="form-group">
+                {{ form.phone.label }}
+                {{ form.phone(placeholder="+1 234 567 890") }}
+            </div>
+            {{ form.submit(class="btn-confirm") }}
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | FlaskShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* (Uses exact same styles as Login for professional consistency) */
+        :root { --primary: #2563eb; --dark: #1e293b; --secondary: #64748b; --light: #f8fafc; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+        .auth-nav { padding: 20px 5%; display: flex; justify-content: flex-start; }
+        .back-link { text-decoration: none; color: var(--secondary); font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+        .auth-container { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 40px 0; }
+        .auth-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 100%; max-width: 450px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.85rem; }
+        input { width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px; box-sizing: border-box; }
+        .btn-auth { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; font-weight: 600; cursor: pointer; margin-top: 15px; }
+        .error-msg { color: #ef4444; font-size: 0.75rem; margin-top: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-nav">
+        <a href="{{ url_for('index') }}" class="back-link">← Back to Shop</a>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2 style="margin-top: 0; margin-bottom: 5px;">Create Account</h2>
+            <p style="color: var(--secondary); font-size: 0.9rem; margin-bottom: 20px;">Join us and start shopping!</p>
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="form-group">
+                    {{ form.username.label }}
+                    {{ form.username(placeholder="Enter username") }}
+                    {% for error in form.username.errors %}<div class="error-msg">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="form-group">
+                    {{ form.email.label }}
+                    {{ form.email(placeholder="email@example.com") }}
+                    {% for error in form.email.errors %}<div class="error-msg">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="form-group">
+                    {{ form.password.label }}
+                    {{ form.password(placeholder="Create password") }}
+                    {% for error in form.password.errors %}<div class="error-msg">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="form-group">
+                    {{ form.confirm_password.label }}
+                    {{ form.confirm_password(placeholder="Confirm password") }}
+                    {% for error in form.confirm_password.errors %}<div class="error-msg">{{ error }}</div>{% endfor %}
+                </div>
+                {{ form.submit(class="btn-auth", value="Create My Account") }}
+            </form>
+            <p style="text-align: center; font-size: 0.85rem; margin-top: 20px; color: var(--secondary);">
+                Already a member? <a href="{{ url_for('login') }}" style="color: var(--primary); text-decoration: none; font-weight: 600;">Login here</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

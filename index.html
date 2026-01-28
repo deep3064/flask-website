@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlaskShop | Premium Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-soft: #dbeafe;
+            --dark: #0f172a;
+            --secondary: #64748b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+            --footer: #111827;
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            margin: 0; 
+            background-color: var(--light); 
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+        .nav-links a { text-decoration: none; color: var(--secondary); font-size: 0.9rem; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* User & Admin Identity */
+        .user-block {
+            display: flex;
+            align-items: center;
+            background: var(--primary-soft);
+            padding: 6px 16px;
+            border-radius: 50px;
+            gap: 10px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .user-block:hover { background: #cfe2ff; }
+        .user-name { font-weight: 600; color: var(--primary); font-size: 0.85rem; }
+        
+        .admin-badge {
+            background: var(--dark);
+            color: white;
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .btn-add {
+            background: var(--primary);
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600 !important;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 50px 5%;
+            background: linear-gradient(to right, #ffffff, #f1f5f9);
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero h1 { font-size: 2.5rem; margin: 0; letter-spacing: -1px; }
+
+        /* --- LAYOUT --- */
+        .container { display: flex; padding: 40px 5%; gap: 40px; flex: 1; }
+        .sidebar { width: 260px; flex-shrink: 0; }
+        .card { background: var(--white); border-radius: 16px; padding: 24px; border: 1px solid var(--border); margin-bottom: 24px; }
+        
+        /* --- PRODUCT GRID --- */
+        .products-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 30px; 
+            flex: 1; 
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+        .product-img { width: 100%; height: 250px; object-fit: cover; }
+        .product-info { padding: 20px; }
+
+        .btn-buy {
+            width: 100%;
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Admin Control Bar Styling */
+        .admin-controls {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-admin {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 0;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background-color: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid transparent;
+        }
+
+        .btn-edit:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-delete-prod {
+            background-color: #fff1f2;
+            color: var(--danger);
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-delete-prod:hover {
+            background-color: var(--danger);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="{{ url_for('index') }}" class="logo">FlaskShop.</a>
+        
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            
+            {% if current_user.is_authenticated %}
+                {% if current_user.is_admin %}
+                    <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('admin_users') }}">Manage Users</a>
+                    <a href="{{ url_for('add_product') }}" class="btn-add">+ Add Product</a>
+                {% endif %}
+
+                <a href="{{ url_for('my_orders') }}">Orders</a>
+                <a href="{{ url_for('cart') }}">Cart 🛒</a>
+
+                <a href="{{ url_for('profile') }}" class="user-block" title="View Profile">
+                    <span class="user-name">{{ current_user.username }} 👤</span>
+                    {% if current_user.is_admin %}
+                        <span class="admin-badge">Admin</span>
+                    {% endif %}
+                </a>
+
+                <a href="{{ url_for('logout') }}" style="color: var(--danger);">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}" style="background: var(--dark); color: white; padding: 8px 16px; border-radius: 8px;">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Welcome Back, {{ current_user.username if current_user.is_authenticated else 'Guest' }}</h1>
+        <p>Explore the latest in tech, style, and literature.</p>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="card">
+                <h4 style="margin:0 0 15px 0;">Search</h4>
+                <form action="{{ url_for('index') }}" method="GET">
+                    <input type="text" name="search" placeholder="Find items..." style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border);">
+                </form>
+            </div>
+
+            <div class="card">
+                <h4 style="margin:0 0 15px 0;">Categories</h4>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <a href="{{ url_for('index', category='Electronics') }}" style="text-decoration:none; color:var(--secondary);">Electronics</a>
+                    <a href="{{ url_for('index', category='Fashion') }}" style="text-decoration:none; color:var(--secondary);">Fashion</a>
+                    <a href="{{ url_for('index', category='Home') }}" style="text-decoration:none; color:var(--secondary);">Home & Living</a>
+                    <a href="{{ url_for('index', category='Books') }}" style="text-decoration:none; color:var(--primary); font-weight:600;">Books 📚</a>
+                    <hr style="border:0; border-top:1px solid var(--border);">
+                    <a href="{{ url_for('index') }}" style="text-decoration:none; color:var(--primary); font-size:0.8rem;">Clear All</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="products-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    <a href="{{ url_for('product_detail', product_id=product.id) }}">
+                        <img src="{{ url_for('static', filename='product_pics/' + product.image_file) }}" class="product-img" alt="{{ product.name }}">
+                    </a>
+                    <div class="product-info">
+                        <small style="text-transform:uppercase; color:var(--secondary); font-weight:700; font-size:0.7rem;">{{ product.category }}</small>
+                        <h3 style="margin: 5px 0; font-size: 1.1rem;">{{ product.name }}</h3>
+                        <p style="font-weight:700; font-size:1.2rem; margin:10px 0;">${{ "%.2f"|format(product.price) }}</p>
+                        {% if current_user.is_admin %}
+                        <div class="admin-controls">
+        <a href="{{ url_for('edit_product', product_id=product.id) }}" class="btn-admin btn-edit">
+            <span>✏️</span> Edit
+        </a>
+        
+        <form action="{{ url_for('delete_product', product_id=product.id) }}" method="POST" style="flex: 1;">
+            <button type="submit" class="btn-admin btn-delete-prod" onclick="return confirm('Permanently delete this item?')">
+                <span>🗑️</span> Delete
+            </button>
+        </form>
+    </div>
+                        {% endif %}
+                        <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
+                            <input type="hidden" name="quantity" value="1">
+                            <button type="submit" class="btn-buy">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            {% else %}
+                <div style="grid-column: 1/-1; text-align: center; padding: 100px 0;">
+                    <h3 style="color: var(--secondary);">No products available.</h3>
+                </div>
+            {% endfor %}
+        </main>
+    </div>
+
+    <footer style="background:var(--footer); color:#94a3b8; padding:40px 5%; text-align:center; margin-top:auto;">
+        <p>&copy; 2025 FlaskShop Premium. Built with Flask & 💙</p>
+    </footer>
+    <script>
+    // Automatically hide flash messages after 4 seconds
+    setTimeout(function() {
+        let alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+            alert.style.transition = "opacity 0.6s ease";
+            alert.style.opacity = "0";
+            setTimeout(() => alert.remove(), 600);
+        });
+    }, 4000);
+</script>
+
+</body>
+</html>

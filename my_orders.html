@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | FlaskShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--light);
+            color: var(--dark);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* --- Header Navigation --- */
+        .order-header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-shop { background: #f1f5f9; color: var(--secondary); }
+        .btn-shop:hover { background: #e2e8f0; color: var(--dark); }
+
+        .btn-cart { background: #eff6ff; color: var(--primary); border: 1px solid #dbeafe; }
+
+        /* --- Order List --- */
+        .order-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+        }
+
+        .order-meta {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 15px;
+        }
+
+        .order-id { font-weight: 600; color: var(--primary); }
+        .order-date { color: var(--secondary); font-size: 0.9rem; }
+
+        .item-list { list-style: none; padding: 0; margin: 0; }
+        .item-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 0.95rem;
+        }
+
+        .order-total {
+            text-align: right;
+            margin-top: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="order-header-nav">
+        <a href="{{ url_for('index') }}" class="nav-btn btn-shop">← Back to Shop</a>
+        <h2 style="margin:0; font-size: 1.4rem;">Order History</h2>
+        <a href="{{ url_for('cart') }}" class="nav-btn btn-cart">View Cart 🛒</a>
+    </div>
+
+    {% for order in orders %}
+    <div class="order-card">
+        <div class="order-meta">
+            <span class="order-id">Order #{{ order.id }}</span>
+            <span class="order-date">Placed on {{ order.date_ordered.strftime('%B %d, %Y') }}</span>
+        </div>
+        
+        <ul class="item-list">
+            {% for item in order.items %}
+            <li class="item-detail">
+                <span>{{ item.quantity }}x {{ item.product.name }}</span>
+                <span>${{ "%.2f"|format(item.price_at_purchase * item.quantity) }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        
+        <div class="order-total">
+            Total Paid: ${{ "%.2f"|format(order.total_price) }}
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div style="font-size: 50px; margin-bottom: 20px;">📦</div>
+        <h3>No orders yet</h3>
+        <p style="color: var(--secondary); margin-bottom: 25px;">When you buy something, it will appear here!</p>
+        <a href="{{ url_for('index') }}" class="nav-btn btn-shop" style="background: var(--primary); color: white;">Start Shopping</a>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
